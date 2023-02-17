@@ -4,3 +4,4 @@
 
 - Se connecter en ssh au serveur de prod : `ssh mots-prod`
 - Créer un dump de la base de données : `pg_dump -h DB_HOST --username DB_USERNAME DB_NAME > ./dump.sql` (remplacer les valeurs par les identifiants.)
+- Télécharger le dump sur sa machine : `scp mots-prod:dump.sql .`
