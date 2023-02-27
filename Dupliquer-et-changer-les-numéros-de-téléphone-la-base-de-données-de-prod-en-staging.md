@@ -10,5 +10,11 @@
 
 - Uploader le fichier sur le serveur de staging : `scp ./dump.sql mots-staging:`
 - se connecter en ssh au serveur de staging : `ssh mots-staging`
-- effacer la base de données actuelle: `docker-compose exec rails rails db:drop`
-- recréer une base de données vide: `docker-compose exec rails rails db:create`
+- effacer la base de données actuelle : `docker-compose exec rails rails db:drop`
+- recréer une base de données vide : `docker-compose exec rails rails db:create`
+- installer le dump dans la base de données :
+
+## 3. Nettoyer la base de données
+
+- changer les numéros de téléphone :
+- nettoyer les jobs sidekiq déjà programmés : 
