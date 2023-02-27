@@ -5,3 +5,10 @@
 - Se connecter en ssh au serveur de prod : `ssh mots-prod`
 - Créer un dump de la base de données : `pg_dump -h DB_HOST --username DB_USERNAME DB_NAME > ./dump.sql` (remplacer les valeurs par les identifiants.)
 - Télécharger le dump sur sa machine : `scp mots-prod:dump.sql .`
+
+## 2. Installer la base de données sur le staging
+
+- Uploader le fichier sur le serveur de staging : `scp ./dump.sql mots-staging:`
+- se connecter en ssh au serveur de staging : `ssh mots-staging`
+- effacer la base de données actuelle: `docker-compose exec rails rails db:drop`
+- recréer une base de données vide: `docker-compose exec rails rails db:create`
