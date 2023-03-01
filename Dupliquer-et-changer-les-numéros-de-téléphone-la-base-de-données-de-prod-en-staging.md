@@ -16,5 +16,5 @@
 
 ## 3. Nettoyer la base de données
 
-- changer les numéros de téléphone :
-- nettoyer les jobs sidekiq déjà programmés : 
+- changer les numéros de téléphone : `docker-compose exec rails bundle exec rake db:replace_phone_numbers`
+- nettoyer les jobs sidekiq déjà programmés : `docker-compose exec rails bundle exec rake sidekiq:clear_queues`
