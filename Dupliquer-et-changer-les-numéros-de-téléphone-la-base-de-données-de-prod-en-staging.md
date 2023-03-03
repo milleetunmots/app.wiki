@@ -12,9 +12,8 @@
 - Uploader le fichier sur le serveur de staging : `scp ./dump.sql mots-staging:`
 - Se connecter en ssh au serveur de staging : `ssh mots-staging`
 - Se déplacer dans le dossier de l'application : `cd /opt/docker`
-- Arrêter l'application : `docker-compose down`
-- Effacer la base de données actuelle : `docker-compose run rails rails db:drop`
-- Recréer une base de données vide : `docker-compose run rails rails db:create`
+- Effacer la base de données actuelle : `docker-compose run -e RUN_DB_MIGRATE=0 -e DISABLE_DATABASE_ENVIRONMENT_CHECK=1 rails rails db:drop`
+- Recréer une base de données vide : `docker-compose run -e RUN_DB_MIGRATE=0 rails rails db:create`
 - Installer le dump dans la base de données :
 
 ## 3. Nettoyer la base de données
