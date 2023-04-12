@@ -5,8 +5,19 @@ Cette plateforme est utilisée pour organiser le suivi d'enfants de bas âge par
 * Suivi des enfants par une spécialiste
 
 ### Inscription d'un enfant et son suivi
+- Différents moyens d'inscriptions : 3 liens /inscription1 /inscription2 / inscription3 + inscription dans la base par un admin directement
+- SMS qui part avec un lien typeform pour receuillir des informations sur la famille seulement lors d'une inscription via /inscription2 /inscription3
+- 1 fiche de suivi par famille, si plusieurs enfants, ils sont sur la même fiche
+- 1 appelante assigné à la famille (via la fiche de suivi)
+- Ajout de l'enfant dans un groupe d'enfants qui sont traités durant la même période
+- Assignation d'un programme à un enfant: ce programme consiste en une série de sms / contact avec l'appelante / livre envoyé à la famille + bilan final avec la famille? (Décrire le programme de facon plus précise, et préciser qu'il est maintenant automatisé)
 
 ### Suivi des enfants par une spécialiste
+- assignations d'enfants à suivre
+- Utilisation du module d'envoi de SMS pour envoyer au parent afin de tracker les échanges
+- utilisation de la fiche suivi pour s'aider lors des appels (par exemple peut consulter l'historique des échanges sms) et rentrer les informations liés à l'appel et au suivi de l'enfant
+- Peut créer des tâches pour le pôle logistique quand il y a un besoin
+
 
 ## Déploiement
 
