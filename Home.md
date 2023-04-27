@@ -5,8 +5,8 @@ Cette plateforme est utilisée pour organiser le suivi d'enfants de bas âge par
 * Suivi des enfants par une spécialiste
 
 ### Inscription d'un enfant et son suivi
-- Différents moyens d'inscriptions : 3 liens /inscription1 /inscription2 / inscription3 + inscription dans la base par un admin directement
-- SMS qui part avec un lien typeform pour receuillir des informations sur la famille seulement lors d'une inscription via /inscription2 /inscription3
+- L'inscription d'un enfant se fait soit par un parent avec les liens `app.1001mots.org/inscription1` ou `app.1001mots.org/inscription2`, soit par un professionnel de PMI avec le lien `app.1001mots.org/inscription3` ou directement par un membre de l'association via la plateforme.
+- Lorsque l'inscription est faite par un parent, un SMS avec un lien typeform lui est envoyé pour receuillir des informations sur la famille.
 - 1 fiche de suivi par famille, si plusieurs enfants, ils sont sur la même fiche
 - 1 appelante assigné à la famille (via la fiche de suivi)
 - Ajout de l'enfant dans un groupe d'enfants qui sont traités durant la même période
