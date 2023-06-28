@@ -15,5 +15,5 @@ Depuis le menu `Programmer des envois` > `Message`
 L'utilisateur peut choisir une image de la base, la présence d'une image ou non détermine si c'est un SMS ou un MMS qui est envoyé.
 
 Code pertinent:
-[app/admin/message.rb](https://github.com/milleetunmots/app/blob/develop/app/admin/message.rb)
-[app/services/program_message_service.rb](https://github.com/milleetunmots/app/blob/develop/app/services/program_message_service.rb)
+* [app/admin/message.rb](https://github.com/milleetunmots/app/blob/develop/app/admin/message.rb)
+* [app/services/program_message_service.rb](https://github.com/milleetunmots/app/blob/develop/app/services/program_message_service.rb)
