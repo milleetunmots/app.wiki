@@ -20,6 +20,8 @@ Code pertinent:
 
 ## Programmation manuel de module
 
+_Utilisé pour les cohortes v1, doit disparaître à terme_
+
 Depuis le menu `Programmer des envois` > `Module`
 
 Similaire à la programmation manuel de SMS, on choisit d'abord un module de la médiatèque:
@@ -34,3 +36,16 @@ Code pertinent:
 * [app/admin/module.rb](https://github.com/milleetunmots/app/blob/develop/app/admin/module.rb)
 * [app/admin/module_message.rb](https://github.com/milleetunmots/app/blob/develop/app/admin/module_message.rb)
 * [app/services/program_message_service.rb](https://github.com/milleetunmots/app/blob/develop/app/services/program_message_service.rb)
+
+## automatisation des envois de message d'une cohorte
+
+_Utilisé pour les cohortes v2_
+
+Lors du suivi d'un enfant, celui-ci est placé dans une cohorte(_Group_) et un ensemble de tâches asynchrones sont programmées sur plusieurs semaines.
+
+Une de ces Tâches [app/jobs/children_support_module/program_support_module_sms_job.rb](https://github.com/milleetunmots/app/blob/develop/app/jobs/children_support_module/program_support_module_sms_job.rb) est chargée de programmer pour les 5 semaines suivantes les SMS/MMS pour tous les enfants de la cohorte.
+
+Code pertinent:
+* [app/jobs/children_support_module/program_support_module_sms_job.rb](https://github.com/milleetunmots/app/blob/develop/app/jobs/children_support_module/program_support_module_sms_job.rb)
+* [app/services/children_support_module/check_credits_service.rb](https://github.com/milleetunmots/app/blob/develop/app/services/children_support_module/check_credits_service.rb)
+* [app/services/child_support/program_chosen_modules_service.rb](https://github.com/milleetunmots/app/blob/develop/app/services/child_support/program_chosen_modules_service.rb)
