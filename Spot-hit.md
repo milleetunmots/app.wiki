@@ -32,7 +32,7 @@ else
     parent = Parent.find(parent_id)
     keys.each { |key, value| form.store("destinataires[#{parent.phone_number}][#{key}]", value) }
   end
- end
+end
 ``` 
 
 
@@ -86,3 +86,7 @@ Code pertinent:
 * [app/jobs/children_support_module/program_support_module_sms_job.rb](https://github.com/milleetunmots/app/blob/develop/app/jobs/children_support_module/program_support_module_sms_job.rb)
 * [app/services/children_support_module/check_credits_service.rb](https://github.com/milleetunmots/app/blob/develop/app/services/children_support_module/check_credits_service.rb)
 * [app/services/child_support/program_chosen_modules_service.rb](https://github.com/milleetunmots/app/blob/develop/app/services/child_support/program_chosen_modules_service.rb)
+
+## Event et Webhooks
+
+à compléter...
