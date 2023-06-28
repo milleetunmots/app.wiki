@@ -10,6 +10,8 @@ Spot-hit est la solution d'envoi de SMS/MMS utilisée par 1001mots. Elle sert à
 
 ## Tech
 
+### Envoi de message
+
 Le service le plus important
 
 **[ProgramMessageService](https://github.com/milleetunmots/app/blob/develop/app/services/program_message_service.rb)** : Ce service a la responsabilité de récupérer tous les paramètres utiles à l'envoi d'un message : (le texte, les destinataires, les images, les liens, etc...), de les formater et d'appeler le bon service plus bas niveau [Spothit::SendSmsService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_sms_service.rb) ou [Spothit::SendMmsService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_mms_service.rb) pour envoyer le message.
@@ -17,7 +19,28 @@ Le service le plus important
 
 [SpotHit::SendMessageService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_message_service.rb) : Class de base dont [Spothit::SendSmsService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_sms_service.rb) et [Spothit::SendMmsService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_mms_service.rb) héritent. Ces 3 services font les appels à l'API à Spot-hit.
 
+**ATTENTION** un traitement du paramètre `destinataires` est requis, car différent en fonction de l'utilisation de variables dynamiques dans le corps du message, voir le code et la [documentation](https://doc.spot-hit.fr/api/envoyer.html#envoyer-un-sms):
+```
+if @recipients.instance_of?(Array)
+  form.delete('destinataires_type')
+  form['destinataires'] = Parent.where(id: @recipients).pluck(:phone_number).join(', ')
+elsif @recipients.instance_of?(Integer)
+  form.delete('destinataires_type')
+  form['destinataires'] = Parent.find(@recipients).phone_number
+else
+  @recipients.each do |parent_id, keys|
+    parent = Parent.find(parent_id)
+    keys.each { |key, value| form.store("destinataires[#{parent.phone_number}][#{key}]", value) }
+  end
+ end
+``` 
+
+
+### Upload d'image / MMS
+
 Lors de la création d'une [image](https://github.com/milleetunmots/app/blob/develop/app/models/media/image.rb) dans la médiatèque de la base, un callback est appelé pour Uploader cette image dans spot-hit [SpotHit::UploadMediaService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/upload_media_service.rb). Un ID est retourné par spot-hit et stocké dans la base. Lors de l'envoi d'un MMS, on fait référence à cet ID dans le call API .
+
+### Vérification du nombre de crédits
 
 [app/services/children_support_module/check_credits_service.rb](https://github.com/milleetunmots/app/blob/develop/app/services/children_support_module/check_credits_service.rb) : Service permettant de checker si il y a assez de crédits sur Spot-hit pour programmer tous les SMS/MMS d'un ensemble de modules choisis par les parents.
 
