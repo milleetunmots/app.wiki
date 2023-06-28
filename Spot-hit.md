@@ -15,6 +15,10 @@ Le service le plus important
 **[ProgramMessageService](https://github.com/milleetunmots/app/blob/develop/app/services/program_message_service.rb)** : Ce service a la responsabilité de récupérer tous les paramètres utiles à l'envoi d'un message : (le texte, les destinataires, les images, les liens, etc...), de les formater et d'appeler le bon service plus bas niveau [Spothit::SendSmsService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_sms_service.rb) ou [Spothit::SendMmsService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_mms_service.rb) pour envoyer le message.
 
 
+[SpotHit::SendMessageService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_message_service.rb) : Class de base dont [Spothit::SendSmsService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_sms_service.rb) et [Spothit::SendMmsService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_mms_service.rb) héritent. Ces 3 services font les appels à l'API à Spot-hit.
+
+Lors de la création d'une [image](https://github.com/milleetunmots/app/blob/develop/app/models/media/image.rb) dans la médiatèque de la base, un callback est appelé pour Uploader cette image dans spot-hit [SpotHit::UploadMediaService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/upload_media_service.rb). Un ID est retourné par spot-hit et stocké dans la base. Lors de l'envoi d'un MMS, dans le call API on fait référence à cet ID.
+
 
 ## Programmation manuel de SMS/MMS
 
