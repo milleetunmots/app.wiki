@@ -17,6 +17,8 @@ La plateforme est principalement utilisée pour les cas suivants :
 - Les fiches de suivi des enfants sont remplies au cours des appels à les parents. 
 - Les appelantes ont aussi la possibilité de créer des tâches pour les membres du pôle logistique en cas de besoin.
 
+## Fonctionnalités clés
+[Spot-hit](https://github.com/milleetunmots/app/wiki/Spot-hit)
 
 ## Déploiement
 
