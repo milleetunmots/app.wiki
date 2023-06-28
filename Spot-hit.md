@@ -10,6 +10,12 @@ Spot-hit est la solution d'envoi de SMS/MMS utilisée par 1001mots. Elle sert à
 
 ## Tech
 
+### Environnement
+
+Il y a 3 environnements : Production / Staging / Local avec chacun leur crédits et leur clé API.
+
+Il y a un compte Spot-hit par environnement. Les comptes se staging et Local sont des sous-comptes de Production. Depuis le compte de production il est possible de se connecter aux sous-comptes également.
+
 ### Envoi de message
 
 Le service le plus important
@@ -44,6 +50,12 @@ Lors de la création d'une [image](https://github.com/milleetunmots/app/blob/dev
 
 [app/services/children_support_module/check_credits_service.rb](https://github.com/milleetunmots/app/blob/develop/app/services/children_support_module/check_credits_service.rb) : Service permettant de checker si il y a assez de crédits sur Spot-hit pour programmer tous les SMS/MMS d'un ensemble de modules choisis par les parents.
 
+### Whitelist
+
+Pour éviter les accidents et envoi de sms à des parents ou des personnes qui ne sont pas 1001mots depuis les tests, on a mis en place un code dans [SpotHit::SendMessageService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_message_service.rb
+pour filtrer les numéros de téléphones et n'autoriser que ceux présent dans uen variable d'environnement SAFE_PHONE_NUMBERS
+
+Cette protection concerne les environnements locaux et de staging.
 
 ## Programmation manuel de SMS/MMS
 
