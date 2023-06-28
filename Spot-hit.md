@@ -17,7 +17,9 @@ Le service le plus important
 
 [SpotHit::SendMessageService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_message_service.rb) : Class de base dont [Spothit::SendSmsService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_sms_service.rb) et [Spothit::SendMmsService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_mms_service.rb) héritent. Ces 3 services font les appels à l'API à Spot-hit.
 
-Lors de la création d'une [image](https://github.com/milleetunmots/app/blob/develop/app/models/media/image.rb) dans la médiatèque de la base, un callback est appelé pour Uploader cette image dans spot-hit [SpotHit::UploadMediaService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/upload_media_service.rb). Un ID est retourné par spot-hit et stocké dans la base. Lors de l'envoi d'un MMS, dans le call API on fait référence à cet ID.
+Lors de la création d'une [image](https://github.com/milleetunmots/app/blob/develop/app/models/media/image.rb) dans la médiatèque de la base, un callback est appelé pour Uploader cette image dans spot-hit [SpotHit::UploadMediaService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/upload_media_service.rb). Un ID est retourné par spot-hit et stocké dans la base. Lors de l'envoi d'un MMS, on fait référence à cet ID dans le call API .
+
+[app/services/children_support_module/check_credits_service.rb](https://github.com/milleetunmots/app/blob/develop/app/services/children_support_module/check_credits_service.rb) : Service permettant de checker si il y a assez de crédits sur Spot-hit pour programmer tous les SMS/MMS d'un ensemble de modules choisis par les parents.
 
 
 ## Programmation manuel de SMS/MMS
