@@ -8,6 +8,14 @@ Spot-hit est la solution d'envoi de SMS/MMS utilisée par 1001mots. Elle sert à
 
 [https://doc.spot-hit.fr/api/](https://doc.spot-hit.fr/api/)
 
+## Tech
+
+Le service le plus important
+
+**[ProgramMessageService](https://github.com/milleetunmots/app/blob/develop/app/services/program_message_service.rb)** : Ce service a la responsabilité de récupérer tous les paramètres utiles à l'envoi d'un message : (le texte, les destinataires, les images, les liens, etc...), de les formater et d'appeler le bon service plus bas niveau [Spothit::SendSmsService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_sms_service.rb) ou [Spothit::SendMmsService](https://github.com/milleetunmots/app/blob/develop/app/services/spot_hit/send_mms_service.rb) pour envoyer le message.
+
+
+
 ## Programmation manuel de SMS/MMS
 
 Depuis le menu `Programmer des envois` > `Message`
