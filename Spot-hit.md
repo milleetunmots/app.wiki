@@ -89,4 +89,27 @@ Code pertinent:
 
 ## Event et Webhooks
 
-à compléter...
+À chaque envoi d'un SMS ou MMS, un event est créé dans la base afin de garder l'historique des messages sur plateforme. Cet historique est accessible depuis le menu : Évenements > SMS envoyé
+
+![image](https://github.com/milleetunmots/app/assets/4288271/f2fdbcb4-a5d6-4b9c-9f89-37910c7026b8) 
+
+Des webhooks ont été configuré sur Spot-Hit afin de mettre à jour le statut des messages : https://www.spot-hit.fr/espace-client/parametres/api
+
+Il y a 3 webhooks : 
+* un pour la mise à jour des statuts (`['En attente', 'Livré', 'Envoyé', 'En cours', 'Echec', 'Expiré']`)
+* un pour récupérer les réponses des parents aux sms, ces sms sont enregistrés également en tant qu'event, avec `originated_by_app` à false pour faire la distinction avec les SMS envoyés par l'APP
+* un pour récupérer les parents qui veulent arrêter de recevoir les SMS (qui répondent STOP)
+
+![image](https://github.com/milleetunmots/app/assets/4288271/16d9fca6-3cde-42e5-ac6e-18210da4ab83)
+
+**Attention, lors d'un envoi d'un gros volume de SMS**, Spot-hit DDos l'app avec des centaines/milliers de requêtes notre webhook pour mettre à jour le statut de ces sms. Pour éviter ce problème on a mis en place du rate-limiting sur les webhooks, voir [config/initializers/rack_attack.rb](https://github.com/milleetunmots/app/blob/develop/config/initializers/rack_attack.rb)
+
+Pour s'occuper des events qui n'auraient pas été mis à jour via webhooks, à cause du rate-limiting par exemple, on a mis en place une tâche asynchrone qui s'exécute tous les matins: [Events::TextMessage::RemoveUnprogrammedJob](https://github.com/milleetunmots/app/blob/develop/app/jobs/events/text_message/remove_unprogrammed_job.rb)
+
+Son nom est un peu mal porté, au début ce job servait à supprimer de la base les events correspondant à des SMS déprogrammés depuis Spot-Hit. Il faut toujours cela mais également met à jour les statuts des events qui sont encore `En attente` dans la base.
+
+**Attention**, la liste des statuts retourné par l'endpoint de Spot-hit https://www.spot-hit.fr/api/campaign/list n'utilise pas les mêmes valeurs de statut que via webhook (Merci Spot-hit). D'où le code suivant qui réajuste les statuts.
+
+![image](https://github.com/milleetunmots/app/assets/4288271/8d4b2fd9-746d-4fd8-9a59-c1e05dab08f1)
+
+_(De façon général, l'API de Spot-hit est assez mal conçue et a de nombreuses incohérences paramètre en français, réponse en anglais, statuts par cohérent entre les différents endponits, etc...)_
