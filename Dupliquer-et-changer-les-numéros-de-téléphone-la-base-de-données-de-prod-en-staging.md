@@ -15,11 +15,13 @@
 - Arrêter l'application de staging : `docker-compose down --remove-orphans`
 - Éffacer le dossier postgres contenant la sauvegarde la base `sudo rm -rf data/postgres`
 - Effacer les volumes : `docker volume prune`
-- Relancer les containers : `RUN_DB_MIGRATE=0 docker-compose up -d`
+- Mettre RUN_DB_MIGRATE=0 partout dans le docker-compose.yml
+- Relancer les containers : `docker-compose up -d`
 - Copier le dump sur le container postgres : `docker cp ~/dump.sql docker_postgres_1:/`
 - Se connecter sur le container postgres : `docker-compose exec postgres bash`
 - Importer la base : `psql -U USERNAME 'DATABASE' < dump.sql`
 - Supprimer le dump du container postgres: `rm dump.sql` 
+- Mettre RUN_DB_MIGRATE=1 sur le service rails dans le docker-compose.yml
 - Relancer l'app avec le script run-upgrade.sh : `sh run-upgrade.sh`
 - Supprimer le dump du serveur de staging: `cd ~ ; rm dump.sql`
 
