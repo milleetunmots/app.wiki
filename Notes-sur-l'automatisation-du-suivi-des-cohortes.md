@@ -19,6 +19,15 @@ Ce module créé pour chacun des enfants de la cohorte un ChildrenSupportModule 
 => Tous les enfants doivent avoir un ChildrenSupportModule vide par parent après l'exécution de ce job.
 ![image](https://github.com/milleetunmots/app/assets/4288271/04951810-19fd-4650-a4cb-c4614b321af9)
 
+## ChildrenSupportModule::ProgramSupportModuleSmsJob
+
+Ce module programme les sms pour le parent en fonction du module choisi.
+
+=> Tous les parents doivent avoir une 15zaine de sms/mms programmés 
+![image](https://github.com/milleetunmots/app/assets/4288271/ab662bd7-5e38-405e-83bc-570b92ce7eca)
+
+Si ce n'est pas le cas, il faut refaire la programmation à la main pour les enfants en question via la page "Programmer des envois > module" (Cette action peut-être faite par le pôle logistique mais il faut les prévenir!)
+
 ## Erreur 500
 
 Si il y a une exception rollbar qui pop sur un des ces modules, en + de corriger l'erreur il faut s'assurer que tous les enfants de la cohorte ont bien les données dans l'état attendu et corriger via la console les données érronées ou manquantes.
