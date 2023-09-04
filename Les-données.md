@@ -23,15 +23,15 @@ Le modèle AdminUser représente les utilisateurs du système et leurs informati
 * **_child_support_id :_** Identifiant lié à une fiche de suivi (**ChildSupport**) pour cet enfant. Il est le même pour les enfants d'une même fratrie puisqu'ils partagent la même fiche de suivi.
 * **_registration_source_details :_** Détails sur la source d'inscription de l'enfant.
 * **_registration_source :_** L'origine de l'inscription de l'enfant. Les valeurs possibles sont :
-* * caf : Pour ceux qui ont reçu un message de la caf.
-* * doctor : Inscrits par un centre social/maison des familles.
-* * friends : Par l'entourage (famille, amis…).
-* * nursery : À la crèche.
-* * other : Autre.
-* * pmi : Par un professionnel.le de santé (puéricultrice, médecin, pédiatre).
-* * therapist : Un orthophoniste.
-* * resubscribing : Pour les enfants réinscrits
-* * unknown : Inconnue.
+** caf : Pour ceux qui ont reçu un message de la caf.
+** doctor : Inscrits par un centre social/maison des familles.
+** friends : Par l'entourage (famille, amis…).
+** nursery : À la crèche.
+** other : Autre.
+** pmi : Par un professionnel.le de santé (puéricultrice, médecin, pédiatre).
+** therapist : Un orthophoniste.
+** resubscribing : Pour les enfants réinscrits
+** unknown : Inconnue.
 * **_group_id :_** Identifiant de la cohorte auquel l'enfant appartient. Il s'agit d'une référence à la table **Group**
 * **_family_redirection_urls_count :_** Compteur du nombre d'URLs de redirection de la famille.
 * **_family_redirection_url_visits_count :_** Compteur du nombre de visites d'URLs de redirection de la famille.
