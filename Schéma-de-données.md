@@ -1,3 +1,6 @@
-La gestion des informations relatives aux enfants et à leur suivi par 1001mots repose sur une base de données relationnelle. Cette base de données est un système sophistiqué de stockage et de gestion des données, composé de tables interconnectées qui représentent les modèles de données associés. Dans cette documentation, nous explorerons en détail la structure, la conception et le fonctionnement de cette base de données, offrant un aperçu complet de son rôle essentiel dans la gestion des informations liées aux enfants.
+# Structure de la Base de Données
+La base de données utilisée par 1001mots est construite sur un modèle relationnel, ce qui signifie que les données sont organisées en tables et que les relations entre ces tables sont utilisées pour représenter les différentes informations liées aux enfants et à leur suivi. Cette approche offre une flexibilité et une gestion efficace des données, permettant ainsi une gestion complète des informations.
+# Tables de la Base de Données
+La base de données est constituée d'un ensemble de tables, chacune étant responsable d'une catégorie spécifique d'informations. Voici une liste des principales tables de la base de données et de leur description :
 
 ![Diagram](https://github.com/milleetunmots/app/assets/4288271/35ebd5e7-1ece-4987-b7b4-58aa5502d057)
