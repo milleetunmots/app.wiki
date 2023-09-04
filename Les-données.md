@@ -34,11 +34,9 @@ Le modèle AdminUser représente les utilisateurs du système et leurs informati
 * **_src_url :_** URL d'où l'enfant a été inscrit.
 * **_pmi_detail :_** Détail du PMI si l'inscription de l'enfant vient d'un professionnel partenaire.
 * **_group_status :_** Etat de l'accompagnement de l'enfant, avec une valeur par défaut "_waiting_" (en attente). Elle devient "_active_" quand l'enfant intègre une cohorte, "_paused_" quand l'accompagnement de l'enfant est en pause et "_stopped_" quand on arrête le suivi de l'enfant.
-* **_group_start :_** Date de début du groupe auquel l'enfant est assigné.
-
-group_end : Date de fin du groupe auquel l'enfant est assigné.
-
-available_for_workshops : Indicateur (booléen) indiquant si l'enfant est disponible pour des ateliers.
+* **_group_start :_** Date de début de l'accompagnement de l'enfant.
+* **_group_end :_** Date de fin de l'accompagnement.
+* **_available_for_workshops :_** Indicateur (booléen) indiquant si l'enfant est disponible pour des ateliers.
 
 
 ![Diagram](https://github.com/milleetunmots/app/assets/4288271/35ebd5e7-1ece-4987-b7b4-58aa5502d057)
