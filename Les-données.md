@@ -42,6 +42,22 @@ Le modèle AdminUser représente les utilisateurs du système et leurs informati
 * **_security_code :_** Code de sécurité associé à l'enfant, il s'agit d'un nombre hexadécimal aléatoire.
 * **_src_url :_** URL d'où l'enfant a été inscrit.
 * **_pmi_detail :_** Détail du PMI si l'inscription de l'enfant vient d'un professionnel partenaire.
+> * trappes : [78] PMI Trappes.
+> * plaisir : [78] PMI Plaisir.
+> * orleans : [45] PMI Orléans.
+> * orleans_est : [45] PMI Orléans Est.
+> * montargis : [45] PMI Montargis.
+> * gien : [45] PMI Gien.
+> * pithiviers : [45] PMI Pithiviers.
+> * olivet : [45] PMI Olivet.
+> * sarreguemines : [57] PMI Sarreguemines.
+> * forbach : [57] PMI Forbach.
+> * mantes_la_jolie_clemenceau : [78] PMI Mantes-la-Jolie Clémenceau.
+> * mantes_la_jolie_leclerc : [78] PMI Mantes-la-Jolie Leclerc.
+> * gennevilliers_zucman_gabison : [92] PMI de Gennevilliers - Zucman-Gabison.
+> * gennevilliers_timsit : [92] PMI de Gennevilliers - Timsit.
+> * asnieres_gennevilliers_sst2 : [92] PMI d'Asnières / Gennevilliers - SST2.
+> * villeneuve_la_garenne : [92] PMI de Villeneuve-la-Garenne.
 * **_group_status :_** Etat de l'accompagnement de l'enfant, avec une valeur par défaut "_waiting_" (en attente). Elle devient "_active_" quand l'enfant intègre une cohorte, "_paused_" quand l'accompagnement de l'enfant est en pause et "_stopped_" quand on arrête le suivi de l'enfant.
 * **_group_start :_** Date de début de l'accompagnement de l'enfant.
 * **_group_end :_** Date de fin de l'accompagnement.
