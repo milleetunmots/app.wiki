@@ -4,7 +4,7 @@ La base de données utilisée par 1001mots est construite sur un modèle relatio
 La base de données est constituée d'un ensemble de tables, chacune étant responsable d'une catégorie spécifique d'informations. Voici une liste des principales tables de la base de données et de leur description :
 ### AdminUser (Utilisateurs)
 Le modèle AdminUser représente les utilisateurs du système et leurs informations. Voici une liste des attributs associés à ce modèle :
-* _current_sign_in_at :_ la date de la session en cours
+* ___current_sign_in_at :___ la date de la session en cours
 * _email :_ l'email de l'utilisateur
 * _name :_ le nom de l'utilisateur
 * _user_role :_ son rôle qui peut être super_admin (administrateur), team_member (membre de l'équipe), logistics_team (membre du pôle logistique) ou caller (Appelant.e)
