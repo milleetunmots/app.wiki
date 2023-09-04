@@ -7,9 +7,38 @@ Le modèle AdminUser représente les utilisateurs du système et leurs informati
 * **_current_sign_in_at :_** la date de la session en cours
 * **_email :_** l'email de l'utilisateur
 * **_name :_** le nom de l'utilisateur
-* **_user_role :_** son rôle qui peut être super_admin (administrateur), team_member (membre de l'équipe), logistics_team (membre du pôle logistique) ou caller (Appelant.e)
+* **_user_role :_** son rôle qui peut être **super_admin** (administrateur), **team_member** (membre de l'équipe), **logistics_team** (membre du pôle logistique) ou **caller** (Appelant.e)
 * **_password :_** son mot de passe
 * **_password_confirmation :_** la confirmation du mot de passe
 * **_sign_in_count :_** le nombre de connexions effectuées par l'utilisateur, offrant des informations sur son activité dans le système.
+### Child (Enfants)
+* **_parent1_id :_** Identifiant du premier parent de l'enfant. Il s'agit d'une clé étrangère vers le modèle **Parent**, permettant de lier l'enfant à son premier parent. L'enfant doit obligatoirement en avoir.
+* **_parent2_id :_** Identifiant du second parent de l'enfant. C'est également une clé étrangère vers le modèle Parent, permettant de représenter la relation avec le second parent.
+* **_first_name :_** Le prénom de l'enfant.
+* **_last_name :_** Le nom de famille de l'enfant.
+* **_birthdate :_** La date de naissance de l'enfant.
+* **_gender :_** Le genre de l'enfant.
+* **_should_contact_parent1 :_** Un indicateur (booléen) indiquant si le premier parent devrait être contacté.
+* **_should_contact_parent2 :_** Un indicateur (booléen) indiquant si le second parent devrait être contacté.
+* **_child_support_id :_** Identifiant lié à une fiche de suivi (**ChildSupport**) pour cet enfant. Il est le même pour les enfants d'une même fratrie puisqu'ils partagent la même fiche de suivi.
+* **_registration_source_details :_** Détails sur la source d'inscription de l'enfant.
+* **_registration_source :_** La source d'inscription de l'enfant.
+* **_group_id :_** Identifiant de la cohorte auquel l'enfant appartient. Il s'agit d'une référence à la table **Group**
+* **_family_redirection_urls_count :_** Compteur du nombre d'URLs de redirection de la famille.
+* **_family_redirection_url_visits_count :_** Compteur du nombre de visites d'URLs de redirection de la famille.
+* **_family_redirection_url_unique_visits_count :_** Compteur du nombre d'URLs de redirection de la famille visités.
+* **_family_redirection_unique_visit_rate :_** Taux d'URLs de redirection visités de la famille.
+* **_family_redirection_visit_rate :_** Taux de visites d'URLs de redirection de la famille.
+* **_discarded_at :_** Date et heure d'éventuel suppression de l'enfant de la base.
+* **_security_code :_** Code de sécurité associé à l'enfant, il s'agit d'un nombre hexadécimal aléatoire.
+* **_src_url :_** URL d'où l'enfant a été inscrit.
+* **_pmi_detail :_** Détail du PMI si l'inscription de l'enfant vient d'un professionnel partenaire.
+* **_group_status :_** Etat de l'accompagnement de l'enfant, avec une valeur par défaut "_waiting_" (en attente). Elle devient "_active_" quand l'enfant intègre une cohorte, "_paused_" quand l'accompagnement de l'enfant est en pause et "_stopped_" quand on arrête le suivi de l'enfant.
+* **_group_start :_** Date de début du groupe auquel l'enfant est assigné.
+
+group_end : Date de fin du groupe auquel l'enfant est assigné.
+
+available_for_workshops : Indicateur (booléen) indiquant si l'enfant est disponible pour des ateliers.
+
 
 ![Diagram](https://github.com/milleetunmots/app/assets/4288271/35ebd5e7-1ece-4987-b7b4-58aa5502d057)
