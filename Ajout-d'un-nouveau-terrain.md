@@ -16,5 +16,7 @@ Cela garantit que lorsqu'un objet possède un code postal correspondant, le nom 
 Dans le modèle `Child`, mets à jour la méthode `self.by_lands(lands)` pour inclure le nouveau terrain dans le filtrage des codes postaux.
 Cette modification permet d'associer le terrain à ses codes postaux lors des requêtes.
 
-## 4. Modifier la méthode `land_parents` dans le modèle `Workshop`
+## 4. Ajouter le nom du terrain dans la constante `LANDS` de `Child`
+
+## 5. Modifier la méthode `land_parents` dans le modèle `Workshop`
 Enfin, dans le modèle `Workshop`, ajuste la méthode `land_parents` pour prendre en compte la nouvelle constante.
