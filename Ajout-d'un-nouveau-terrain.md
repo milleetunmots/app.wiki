@@ -8,10 +8,6 @@ Exemple pour le terrain de Mantes-la-Jolie :
 
 Cette constante permet d'associer les codes postaux au terrain de manière centralisée.
 
-## 2. Modifier la méthode `land` dans `BaseDecorator`
-Dans `BaseDecorator`, la méthode `land` doit être mise à jour pour renvoyer le nom du terrain si le `postal_code` est inclus dans la liste définie précédemment.
-Cela garantit que lorsqu'un objet possède un code postal correspondant, le nom du terrain est correctement retourné.
-
 ## 3. Adapter la méthode `self.by_lands(lands)` dans `Child`
 Dans le modèle `Child`, mets à jour la méthode `self.by_lands(lands)` pour inclure le nouveau terrain dans le filtrage des codes postaux.
 Cette modification permet d'associer le terrain à ses codes postaux lors des requêtes.
