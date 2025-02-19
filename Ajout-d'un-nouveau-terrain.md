@@ -8,12 +8,5 @@ Exemple pour le terrain de Mantes-la-Jolie :
 
 Cette constante permet d'associer les codes postaux au terrain de manière centralisée.
 
-## 3. Adapter la méthode `self.by_lands(lands)` dans `Child`
-Dans le modèle `Child`, mets à jour la méthode `self.by_lands(lands)` pour inclure le nouveau terrain dans le filtrage des codes postaux.
-Cette modification permet d'associer le terrain à ses codes postaux lors des requêtes.
-
-## 4. Ajouter le nom du terrain dans la constante `LANDS` de `Child`
-Pour que le nom du terrain apparaisse dans les options de sélection de terrain lors de la création d'ateliers, il doit figurer dans ce tableau.
-
-## 5. Modifier la méthode `land_parents` dans le modèle `Workshop`
-Enfin, dans le modèle `Workshop`, ajuste la méthode `land_parents` pour prendre en compte la nouvelle constante.
+## 2. Modifier la constante `LANDS` de `Child`
+Ajoute une paire clé-valeur avec avec le nom du terrain en clé et la constance des codes postaux en valeur dans la constante LANDS de Child.
