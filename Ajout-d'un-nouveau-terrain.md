@@ -17,6 +17,7 @@ Dans le modèle `Child`, mets à jour la méthode `self.by_lands(lands)` pour in
 Cette modification permet d'associer le terrain à ses codes postaux lors des requêtes.
 
 ## 4. Ajouter le nom du terrain dans la constante `LANDS` de `Child`
+Pour que le nom du terrain apparaisse dans les options de sélection de terrain lors de la création d'ateliers, il doit figurer dans ce tableau.
 
 ## 5. Modifier la méthode `land_parents` dans le modèle `Workshop`
 Enfin, dans le modèle `Workshop`, ajuste la méthode `land_parents` pour prendre en compte la nouvelle constante.
