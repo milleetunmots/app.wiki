@@ -9,7 +9,7 @@
 
 ## 2. Installer la base de données sur le staging
 
-- Uploader le fichier sur le serveur de staging : `scp ./dump.sql mots-staging:`
+- Uploader le fichier sur le serveur de staging, dans le dossier dédié au stockage du dump : `scp ./dump.sql mots-staging:/opt/docker/dumps/`
 - Se connecter en ssh au serveur de staging : `ssh mots-staging`
 - Se déplacer dans le dossier de l'application : `cd /opt/docker`
 - Arrêter l'application de staging : `docker-compose down --remove-orphans`
@@ -17,13 +17,11 @@
 - Effacer les volumes : `docker volume prune`
 - Mettre RUN_DB_MIGRATE=0 partout dans le docker-compose.yml
 - Relancer les containers : `docker-compose up -d`
-- Copier le dump sur le container postgres : `docker cp ~/dump.sql docker_postgres_1:/`
 - Se connecter sur le container postgres : `docker-compose exec postgres bash`
-- Importer la base : `psql -U USERNAME 'DATABASE' < dump.sql`
-- Supprimer le dump du container postgres: `rm dump.sql` 
+- Importer la base depuis le dump présent sur le volume : `psql -U USERNAME 'DATABASE' < /tmp/dumps/dump.sql`
 - Mettre RUN_DB_MIGRATE=1 sur le service rails dans le docker-compose.yml
 - Relancer l'app avec le script run-upgrade.sh : `sh run-upgrade.sh`
-- Supprimer le dump du serveur de staging: `cd ~ ; rm dump.sql`
+- Supprimer le dump du serveur de staging : `cd ~ ; rm dump.sql`
 
 ## 3. Nettoyer la base de données
 
